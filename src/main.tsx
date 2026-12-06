@@ -5,11 +5,13 @@ import { registerSW } from 'virtual:pwa-register'
 import { ensureDefaultRoutines } from './db'
 import { startCloudSync } from './sync'
 import { removeSampleHistory } from './sample-history'
+import { updateHypertrophyPresses } from './routine-updates'
 import './index.css'
 import App from './App.tsx'
 
 registerSW({ immediate: true })
 void ensureDefaultRoutines()
+  .then(updateHypertrophyPresses)
   .then(removeSampleHistory)
   .then(() => {
     const stopCloudSync = startCloudSync()

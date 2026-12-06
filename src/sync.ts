@@ -3,6 +3,7 @@ import type { DBCoreTransaction } from 'dexie'
 import { db, type Exercise, type Routine, type SyncCollection, type Workout, type WorkoutSet } from './db'
 import { installSyncOutbox } from './sync-outbox'
 import { removeSampleHistory } from './sample-history'
+import { updateHypertrophyPresses } from './routine-updates'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY
@@ -142,9 +143,11 @@ export async function syncUserData(userId: string): Promise<void> {
       await uploadLocalRecordsMissingFromCloud(userId, knownIds)
       const latestRecords = await fetchAllCloudRecords(userId)
       await applyCloudRecords(userId, latestRecords)
+      const updatedRoutines = await updateHypertrophyPresses()
       // Older devices may still upload samples. Delete downloaded samples using
       // the local outbox so their tombstones also reach every other device.
-      if (await removeSampleHistory()) await uploadPending(userId)
+      const removedSamples = await removeSampleHistory()
+      if (updatedRoutines || removedSamples) await uploadPending(userId)
       if (await db.syncQueue.where('userId').equals(userId).count()) scheduleSync()
       else publishSyncStatus('synced')
     } catch (error) {

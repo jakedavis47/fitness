@@ -60,7 +60,7 @@ test('repeat startup preserves personal changes, deleted defaults, and custom ro
   assert.equal((await db.routines.get('personal')).name, 'My routine')
 })
 
-test('hypertrophy routines match the supplied order and targets using existing lift identities', async t => {
+test('hypertrophy routines keep their targets and shared lifts, with a separate flat dumbbell press', async t => {
   const { db, ensureDefaultRoutines } = await setup(t)
   await ensureDefaultRoutines()
   const expected = [
@@ -77,13 +77,13 @@ test('hypertrophy routines match the supplied order and targets using existing l
       ['leg-press', 3, 8, 12, false],
       ['hip-thrust-glute-drive-machine', 3, 8, 12, false],
       ['wide-grip-pulldown-pull-up', 3, 6, 10, false],
-      ['machine-chest-press', 2, 8, 12, false],
+      ['flat-db-press', 2, 8, 12, false],
       ['leg-curl', 2, 10, 15, false],
       ['cable-curl', 2, 10, 15, false],
       ['hanging-knee-captains-chair-raise', 3, 8, 15, false],
     ]],
     ['full-body', 'Hypertrophy 3 — Full Body / Back', 21, [
-      ['machine-chest-press', 3, 8, 12, false],
+      ['flat-db-press', 3, 8, 12, false],
       ['chest-supported-row', 3, 8, 12, false],
       ['leg-extension', 3, 10, 15, false],
       ['leg-curl', 2, 10, 15, false],
@@ -105,7 +105,7 @@ test('hypertrophy routines match the supplied order and targets using existing l
     ]), targets)
     assert.ok(routine.notes.includes('60–75 minutes'))
     for (const target of routine.exercises) {
-      assert.ok(originalExerciseIds.has(target.exerciseId), `New identity for ${target.exerciseId}`)
+      assert.ok(target.exerciseId === 'flat-db-press' || originalExerciseIds.has(target.exerciseId), `New identity for ${target.exerciseId}`)
       assert.ok(target.restSeconds > 0)
     }
   }

@@ -53,6 +53,7 @@ export default function RoutineEdit() {
   async function save() {
     if (!name.trim()) return
     const routine: Routine = {
+      ...existing,
       id: existing?.id ?? uuid(),
       name: name.trim(),
       exercises: routineExercises,

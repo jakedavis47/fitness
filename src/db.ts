@@ -35,6 +35,7 @@ export interface Routine {
   name: string
   exercises: RoutineExercise[]
   notes?: string
+  templateVersion?: number
 }
 
 export interface RoutineExercise {
@@ -138,8 +139,8 @@ builtInRoutines.push({
   })),
 })
 
-// Reuse the original program's exercise IDs so previous sets and progress carry
-// across programs. Equipment/grip options belong in notes, not duplicate lifts.
+// Reuse exercise IDs for equivalent lifts. Flat DB press stays separate from
+// machine and incline pressing so their recorded loads remain comparable.
 const hypertrophyRoutines: Routine[] = [
   {
     id: 'built-in-hypertrophy-upper',
@@ -158,12 +159,13 @@ const hypertrophyRoutines: Routine[] = [
   {
     id: 'built-in-hypertrophy-lower',
     name: 'Hypertrophy 2 — Lower Body',
-    notes: '3-day hypertrophy program · Session 2 of 3 · Approximately 60–75 minutes. Use weighted pull-ups instead of lat pulldowns; use a neutral grip if more comfortable. Prioritize controlled repetitions over maximal additional weight. Use a neutral grip on the machine press, a seated or lying leg curl, and cable or dumbbell curls. Hip thrusts provide glute development without requiring heavy spinal loading.',
+    templateVersion: 2,
+    notes: '3-day hypertrophy program · Session 2 of 3 · Approximately 60–75 minutes. Use weighted pull-ups instead of lat pulldowns; use a neutral grip if more comfortable. Prioritize controlled repetitions over maximal additional weight. Use a neutral or slightly angled grip on the flat DB press, a seated or lying leg curl, and cable or dumbbell curls. Hip thrusts provide glute development without requiring heavy spinal loading.',
     exercises: [
       { exerciseId: 'leg-press', targetSets: 3, minReps: 8, maxReps: 12, restSeconds: 180 },
       { exerciseId: 'hip-thrust-glute-drive-machine', targetSets: 3, minReps: 8, maxReps: 12, restSeconds: 180 },
       { exerciseId: 'wide-grip-pulldown-pull-up', targetSets: 3, minReps: 6, maxReps: 10, restSeconds: 180 },
-      { exerciseId: 'machine-chest-press', targetSets: 2, minReps: 8, maxReps: 12, restSeconds: 180 },
+      { exerciseId: 'flat-db-press', targetSets: 2, minReps: 8, maxReps: 12, restSeconds: 180 },
       { exerciseId: 'leg-curl', targetSets: 2, minReps: 10, maxReps: 15, restSeconds: 120 },
       { exerciseId: 'cable-curl', targetSets: 2, minReps: 10, maxReps: 15, restSeconds: 120 },
       { exerciseId: 'hanging-knee-captains-chair-raise', targetSets: 3, minReps: 8, maxReps: 15, restSeconds: 120 },
@@ -172,9 +174,10 @@ const hypertrophyRoutines: Routine[] = [
   {
     id: 'built-in-hypertrophy-full-body',
     name: 'Hypertrophy 3 — Full Body / Back',
-    notes: '3-day hypertrophy program · Session 3 of 3 · Approximately 60–75 minutes. Machine press is the selected chest-press option; flat neutral-grip dumbbell press is an alternative. Use rope triceps pushdowns for cable triceps extensions. Pallof press repetitions are per side.',
+    templateVersion: 2,
+    notes: '3-day hypertrophy program · Session 3 of 3 · Approximately 60–75 minutes. Use a neutral or slightly angled grip on the flat DB press. Use rope triceps pushdowns for cable triceps extensions. Pallof press repetitions are per side.',
     exercises: [
-      { exerciseId: 'machine-chest-press', targetSets: 3, minReps: 8, maxReps: 12, restSeconds: 180 },
+      { exerciseId: 'flat-db-press', targetSets: 3, minReps: 8, maxReps: 12, restSeconds: 180 },
       { exerciseId: 'chest-supported-row', targetSets: 3, minReps: 8, maxReps: 12, restSeconds: 180 },
       { exerciseId: 'leg-extension', targetSets: 3, minReps: 10, maxReps: 15, restSeconds: 120 },
       { exerciseId: 'leg-curl', targetSets: 2, minReps: 10, maxReps: 15, restSeconds: 120 },
@@ -188,6 +191,7 @@ const hypertrophyRoutines: Routine[] = [
 
 const builtInExercises: Exercise[] = [
   { id: 'machine-chest-press', name: 'Machine press' },
+  { id: 'flat-db-press', name: 'Flat DB press' },
   { id: 'leg-press', name: 'Leg press' },
   { id: 'chest-supported-row', name: 'Chest-supported row' },
   { id: 'high-row', name: 'High row' },
